@@ -1,0 +1,602 @@
+/* ==========================================================================
+   BOOGAS ENDLESS CAVE WALL - 2D Pannable Limestone Cavern & Chalk Studio
+   ========================================================================== */
+
+.boogas-wall-band {
+  padding-block: clamp(1.25rem, 2.5vw, 2rem) clamp(2rem, 4vw, 3rem);
+  background-color: var(--boogas-coal);
+  color: #ece5d3;
+  border-bottom: var(--boogas-stroke-width) solid var(--boogas-border-ink);
+}
+
+[data-boogas-mode="night"] .boogas-wall-band {
+  background-color: var(--boogas-surface-alt);
+}
+
+.boogas-wall-band .boogas-eyebrow {
+  color: var(--boogas-ink-on-dark-muted);
+}
+
+.boogas-wall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.boogas-wall-head__title {
+  margin: 0.25rem 0 0;
+  color: #f1f2ec;
+}
+
+.boogas-wall-head__desc {
+  margin: 0.4rem 0 0;
+  max-width: 60ch;
+  font-size: 0.92rem;
+  color: #c9cfc3;
+}
+
+/* Endless 2D Cavern Stage */
+.boogas-wall-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(500px, 72dvh, 760px);
+  border-radius: var(--boogas-radius-lg);
+  border: 2px solid #9aad91;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: #111310;
+  box-shadow: var(--boogas-shadow-sticker);
+}
+
+.boogas-wall-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.boogas-wall-viewport.is-placing {
+  cursor: crosshair;
+}
+
+.boogas-wall-viewport.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 85;
+  border-radius: 0;
+  border: 0;
+}
+
+.boogas-wall-rock {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: #131511;
+  background-image:
+    radial-gradient(ellipse 320px 210px at 140px 180px, rgba(44, 48, 40, 0.42), transparent 72%),
+    radial-gradient(ellipse 410px 260px at 560px 420px, rgba(8, 9, 8, 0.56), transparent 74%),
+    radial-gradient(ellipse 260px 190px at 780px 140px, rgba(58, 52, 40, 0.25), transparent 70%),
+    repeating-linear-gradient(173deg, rgba(255, 255, 255, 0.014) 0px, rgba(255, 255, 255, 0.014) 2px, transparent 2px, transparent 48px),
+    repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.16) 0px, rgba(0, 0, 0, 0.16) 1px, transparent 1px, transparent 96px);
+  background-size: 900px 700px, 900px 700px, 900px 700px, 420px 420px, 520px 520px;
+}
+
+.boogas-wall-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-size: 320px 320px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.boogas-wall-world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.boogas-wall-mark {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.35rem 0.5rem;
+  background: transparent;
+  border: 0;
+  color: var(--pigment, #ece5d3);
+  cursor: pointer;
+  filter: url(#boogas-rock-carve);
+  opacity: 0.88;
+  transition: transform 200ms var(--boogas-ease-spring), opacity 180ms ease;
+}
+
+.boogas-wall-mark:hover,
+.boogas-wall-mark:focus-visible,
+.boogas-wall-mark.is-selected {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.08);
+  outline: none;
+}
+
+.boogas-wall-mark__art {
+  display: block;
+  max-width: 190px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.75));
+}
+
+.boogas-wall-mark__sig {
+  font-family: var(--font, "Rock Salt", "Caveat", cursive);
+  font-size: var(--size, 1.15rem);
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.9),
+    0 0 12px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.boogas-wall-mark.is-yours .boogas-wall-mark__sig,
+.boogas-wall-mark.is-yours .boogas-wall-mark__art {
+  filter: drop-shadow(0 0 10px rgba(245, 210, 84, 0.38));
+}
+
+.boogas-wall-torch {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  --mx: 50%;
+  --my: 50%;
+  background: radial-gradient(
+    circle 290px at var(--mx) var(--my),
+    rgba(245, 200, 96, 0.14) 0%,
+    rgba(215, 145, 58, 0.05) 38%,
+    rgba(7, 8, 7, 0.52) 72%,
+    rgba(4, 5, 4, 0.82) 100%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.boogas-wall-viewport.is-torch-on .boogas-wall-torch {
+  opacity: 1;
+}
+
+/* Stage Overlay HUDs */
+.boogas-wall-hud-top {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.boogas-wall-hud-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: auto;
+}
+
+.boogas-wall-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(154, 173, 145, 0.5);
+  background-color: rgba(18, 20, 17, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f1f2ec;
+  font-family: var(--boogas-font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.boogas-wall-pill:hover {
+  border-color: var(--boogas-yellow);
+  color: var(--boogas-yellow);
+}
+
+.boogas-wall-pill[aria-pressed="true"] {
+  background-color: var(--boogas-yellow);
+  color: #151515;
+  border-color: var(--boogas-yellow);
+}
+
+.boogas-wall-pill--count {
+  border-color: #a0c07c;
+  color: #a0c07c;
+  cursor: default;
+}
+
+.boogas-wall-pill--coords {
+  color: rgba(236, 229, 211, 0.72);
+  cursor: default;
+}
+
+.boogas-wall-pill--coords:hover {
+  border-color: rgba(154, 173, 145, 0.5);
+  color: rgba(236, 229, 211, 0.72);
+}
+
+.boogas-wall-pill--map {
+  text-decoration: none;
+  border-color: rgba(245, 210, 84, 0.55);
+  color: var(--boogas-yellow);
+}
+
+.boogas-wall-pill--map:hover {
+  background-color: var(--boogas-yellow);
+  border-color: var(--boogas-yellow);
+  color: #151515;
+}
+
+.boogas-wall-place-banner {
+  position: absolute;
+  top: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 2px solid var(--boogas-yellow);
+  background-color: rgba(21, 21, 21, 0.95);
+  color: #f1f2ec;
+  font-family: var(--boogas-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  max-width: calc(100% - 1.5rem);
+}
+
+.boogas-wall-ghost {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 18;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 12px rgba(245, 210, 84, 0.45));
+}
+
+.boogas-wall-hud-bottom {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.boogas-wall-inspector {
+  pointer-events: auto;
+  padding: 0.6rem 0.95rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(154, 173, 145, 0.42);
+  background-color: rgba(18, 20, 17, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  min-width: 220px;
+  max-width: 410px;
+}
+
+.boogas-wall-inspector__sig {
+  font-family: "Rock Salt", "Caveat", cursive;
+  font-size: 0.98rem;
+  color: var(--boogas-yellow);
+  line-height: 1.3;
+}
+
+.boogas-wall-inspector__meta {
+  margin-top: 0.2rem;
+  font-family: var(--boogas-font-mono);
+  font-size: 0.6rem;
+  color: #c9cfc3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.boogas-wall-fab {
+  pointer-events: auto;
+  min-height: 46px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  border: 2px solid #0d0d0d;
+  background-color: var(--boogas-yellow);
+  color: #151515;
+  font-family: var(--boogas-font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #0d0d0d;
+  transition: transform 160ms var(--boogas-ease-spring), background-color 150ms ease;
+}
+
+.boogas-wall-fab:hover {
+  background-color: var(--boogas-yellow-bright);
+  transform: translateY(-2px);
+}
+
+/* Chalk Drawing & Claim Studio Modal */
+.boogas-wall-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background-color: rgba(6, 7, 6, 0.74);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.boogas-wall-studio {
+  width: 100%;
+  max-width: 440px;
+  padding: 1.35rem;
+  border-radius: 18px;
+  border: 2px solid #9aad91;
+  background-color: #171a16;
+  color: #f1f2ec;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+.boogas-wall-studio__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.boogas-wall-studio__title {
+  margin: 0;
+  font-family: "Rock Salt", "Caveat", cursive;
+  font-size: 1.1rem;
+  color: var(--boogas-yellow);
+}
+
+.boogas-wall-studio__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(241, 242, 236, 0.3);
+  background: transparent;
+  color: #f1f2ec;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.boogas-wall-draw-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.boogas-wall-pigments,
+.boogas-wall-weights {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.boogas-wall-pigment {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.boogas-wall-pigment[aria-pressed="true"] {
+  border-color: #ffffff;
+  transform: scale(1.14);
+}
+
+.boogas-wall-tool-btn {
+  min-height: 28px;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 242, 236, 0.28);
+  background-color: #232621;
+  color: #f1f2ec;
+  font-family: var(--boogas-font-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.boogas-wall-tool-btn[aria-pressed="true"] {
+  background-color: var(--boogas-yellow);
+  color: #151515;
+  border-color: var(--boogas-yellow);
+}
+
+.boogas-wall-canvas-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(154, 173, 145, 0.55);
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+    #111310;
+  background-size: 10px 10px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.boogas-wall-canvas-box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.boogas-wall-canvas-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: var(--boogas-font-mono);
+  font-size: 0.66rem;
+  color: rgba(236, 229, 211, 0.44);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.boogas-wall-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(154, 173, 145, 0.5);
+  background-color: #111310;
+  color: #ece5d3;
+  font-size: 0.9rem;
+  outline: none;
+  margin-bottom: 0.6rem;
+}
+
+.boogas-wall-input--rock {
+  font-family: "Rock Salt", "Caveat", cursive;
+  font-size: 0.95rem;
+  color: var(--boogas-yellow);
+}
+
+.boogas-wall-input:focus {
+  border-color: var(--boogas-yellow);
+}
+
+.boogas-wall-field-label {
+  display: block;
+  margin: 0.15rem 0 0.35rem;
+  font-family: var(--boogas-font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9c3b1;
+}
+
+.boogas-wall-primary {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--boogas-yellow);
+  color: #151515;
+  font-family: var(--boogas-font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.boogas-wall-primary:hover {
+  background-color: var(--boogas-yellow-bright);
+}
+
+.boogas-wall-secondary {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 0.55rem;
+  border: 1.5px solid rgba(154, 173, 145, 0.55);
+  border-radius: 999px;
+  background-color: transparent;
+  color: #f1f2ec;
+  font-family: var(--boogas-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.boogas-wall-secondary:hover {
+  border-color: var(--boogas-yellow);
+  color: var(--boogas-yellow);
+}
+
+.boogas-wall-badge-box {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--boogas-yellow);
+  background-color: rgba(245, 210, 84, 0.09);
+  text-align: center;
+}
+
+.boogas-wall-err {
+  margin: 0 0 0.6rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--boogas-radius-sm);
+  background-color: var(--boogas-danger-soft);
+  color: var(--boogas-danger);
+  font-family: var(--boogas-font-mono);
+  font-size: 0.72rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boogas-wall-mark,
+  .boogas-wall-torch,
+  .boogas-wall-pill,
+  .boogas-wall-fab {
+    transition: none;
+  }
+}

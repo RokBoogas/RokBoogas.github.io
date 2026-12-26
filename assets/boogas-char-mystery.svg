@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Boogsy: Concept In Progress">
+  <rect width="240" height="240" rx="28" fill="#151515"/>
+  <circle cx="120" cy="120" r="96" fill="#222621" stroke="#A0C07C" stroke-width="3" stroke-dasharray="8 6"/>
+  <!-- Playful prehistoric companion silhouette -->
+  <path d="M84 150c0-26 16-46 36-46s36 20 36 46c0 8-5 14-14 14H98c-9 0-14-6-14-14Z" fill="#2E3A29" stroke="#A0C07C" stroke-width="2.5"/>
+  <path d="M90 110l-14-16c-3-4 1-10 6-8l18 9Z" fill="#2E3A29" stroke="#A0C07C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M150 110l14-16c3-4-1-10-6-8l-18 9Z" fill="#2E3A29" stroke="#A0C07C" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Cute paw accent marks -->
+  <circle cx="58" cy="72" r="5" fill="#A0C07C" opacity="0.65"/>
+  <circle cx="48" cy="60" r="3" fill="#A0C07C" opacity="0.65"/>
+  <circle cx="62" cy="56" r="3" fill="#A0C07C" opacity="0.65"/>
+  <circle cx="182" cy="176" r="5" fill="#A0C07C" opacity="0.65"/>
+  <circle cx="192" cy="164" r="3" fill="#A0C07C" opacity="0.65"/>
+  <circle cx="178" cy="160" r="3" fill="#A0C07C" opacity="0.65"/>
+  <!-- Mystery question mark -->
+  <path d="M108 118c0-9 6-15 14-15 8 0 13 5 13 12 0 6-4 10-9 13-3 2-5 4-5 8v2" fill="none" stroke="#F5D254" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="121" cy="151" r="4.5" fill="#F5D254"/>
+  <!-- Pill badge -->
+  <rect x="44" y="182" width="152" height="24" rx="12" fill="#F5D254" stroke="#151515" stroke-width="2.5"/>
+  <text x="120" y="198" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" letter-spacing="1.2" fill="#151515">CONCEPT IN PROGRESS</text>
+</svg>

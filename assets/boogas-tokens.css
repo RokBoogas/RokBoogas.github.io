@@ -1,0 +1,132 @@
+/* Local development & macOS fallback for Phosphate Pro Solid (production uses Adobe Fonts / licensed .woff2) */
+@font-face {
+  font-family: "Phosphate Pro Solid";
+  src: local("Phosphate Pro Solid"),
+    local("PhosphatePro-Solid"),
+    local("Phosphate-Solid"),
+    local("Phosphate Solid");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   BOOGAS WEB STUDIO - Design System Tokens
+   Authority: Figma NEW DESIGN SET (NEW DESIGN 1 & 2) + Brand Guidelines
+   ========================================================================== */
+
+:root,
+[data-boogas-mode="day"] {
+  /* Core Surfaces (Figma NEW DESIGN 1 - Bone Paper & Coal Contrast) */
+  --boogas-surface: #f1f2ec;
+  --boogas-surface-alt: #e4e9db;
+  --boogas-surface-warm: #fbefe1;
+  --boogas-card: #ffffff;
+  --boogas-card-sage: #dce8cf;
+
+  /* Dark Editorial Wave / Trust Bands */
+  --boogas-coal: #151515;
+  --boogas-coal-elevated: #1e211e;
+  --boogas-coal-panel: #252924;
+  --boogas-black: #0d0d0d;
+
+  /* Ink & Borders */
+  --boogas-ink: #151515;
+  --boogas-ink-muted: #454940;
+  --boogas-ink-on-dark: #f1f2ec;
+  --boogas-ink-on-dark-muted: #c9cfc3;
+  --boogas-border-ink: #151515;
+  --boogas-border-subtle: rgba(21, 21, 21, 0.16);
+  --boogas-border-on-dark: rgba(241, 242, 236, 0.28);
+
+  /* Brand Accents */
+  --boogas-green: #a0c07c;
+  --boogas-green-deep: #394e26;
+  --boogas-green-ink: #151515;
+  --boogas-yellow: #f5d254;
+  --boogas-yellow-bright: #fdc543;
+  --boogas-yellow-ink: #151515;
+  --boogas-danger: #c63928;
+  --boogas-danger-soft: #fde8e5;
+
+  /* Print-Sticker Elevation */
+  --boogas-stroke-width: 2px;
+  --boogas-shadow-offset: 4px;
+  --boogas-shadow-color: #151515;
+  --boogas-shadow-sticker: var(--boogas-shadow-offset) var(--boogas-shadow-offset) 0 var(--boogas-shadow-color);
+  --boogas-shadow-sticker-sm: 3px 3px 0 var(--boogas-shadow-color);
+  --boogas-shadow-sticker-lg: 6px 6px 0 var(--boogas-shadow-color);
+  --boogas-tilt-left: -1.25deg;
+  --boogas-tilt-right: 1.25deg;
+
+  /* Typography (Split Display Hierarchy: Phosphate Pro Solid for hero/headings, Inter 800 for UI/cards) */
+  --boogas-font-display: "phosphate-pro", "Phosphate Pro Solid", "Anton", "Impact", sans-serif;
+  --boogas-font-ui-title: var(--boogas-font-body);
+  --boogas-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --boogas-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --boogas-font-hand: "Caveat", "Marker Felt", cursive;
+
+  /* Type Scale (Optically tuned for Phosphate Pro Solid's wider proportions) */
+  --boogas-text-xs: 0.75rem;
+  --boogas-text-sm: 0.875rem;
+  --boogas-text-base: 1rem;
+  --boogas-text-lg: 1.125rem;
+  --boogas-text-xl: 1.375rem;
+  --boogas-text-2xl: clamp(1.25rem, 1.75vw, 1.68rem);
+  --boogas-text-3xl: clamp(1.72rem, 3vw, 2.75rem);
+  --boogas-text-hero: clamp(2.15rem, 4.35vw, 3.85rem);
+
+  /* Layout & Spacing */
+  --boogas-container-max: 1360px;
+  --boogas-container-narrow: 1080px;
+  --boogas-gutter: clamp(1rem, 3vw, 2.25rem);
+  --boogas-section-py: clamp(3rem, 6vw, 5.25rem);
+  --boogas-radius-sm: 6px;
+  --boogas-radius-md: 12px;
+  --boogas-radius-lg: 18px;
+  --boogas-radius-pill: 9999px;
+
+  /* Motion */
+  --boogas-ease-spring: cubic-bezier(0.2, 0.9, 0.26, 1.35);
+  --boogas-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --boogas-duration-fast: 150ms;
+  --boogas-duration-base: 240ms;
+  --boogas-duration-slow: 420ms;
+
+  /* Z-index layers */
+  --boogas-z-base: 1;
+  --boogas-z-sticky: 30;
+  --boogas-z-header: 40;
+  --boogas-z-drawer: 80;
+  --boogas-z-modal: 90;
+
+  color-scheme: light;
+}
+
+/* Night Mode (Figma NEW DESIGN 2 - Coal Canvas + High-Contrast Bone & Yellow) */
+[data-boogas-mode="night"] {
+  --boogas-surface: #151515;
+  --boogas-surface-alt: #1e211e;
+  --boogas-surface-warm: #232621;
+  --boogas-card: #222621;
+  --boogas-card-sage: #2e3a29;
+
+  --boogas-ink: #f1f2ec;
+  --boogas-ink-muted: #c9cfc3;
+  --boogas-border-ink: #9aad91;
+  --boogas-border-subtle: rgba(241, 242, 236, 0.16);
+  --boogas-shadow-color: #050505;
+  --boogas-green-deep: #b6d895;
+  --boogas-danger: #ff8e82;
+  --boogas-danger-soft: rgba(255, 142, 130, 0.16);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --boogas-duration-fast: 1ms;
+    --boogas-duration-base: 1ms;
+    --boogas-duration-slow: 1ms;
+  }
+}

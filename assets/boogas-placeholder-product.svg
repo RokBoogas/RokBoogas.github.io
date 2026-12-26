@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-label="BOOGAS PRODUCT PLACEHOLDER">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#151515" opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="700" height="700" fill="#F1F2EC"/>
+  <rect width="700" height="700" fill="url(#dots)"/>
+  <circle cx="616" cy="616" r="110" fill="#A0C07C" opacity="0.32"/>
+  <circle cx="72" cy="640" r="58" fill="#F5D254" opacity="0.28"/>
+  
+      <rect x="235" y="300" width="230" height="196" rx="26" fill="#A0C07C" stroke="#151515" stroke-width="4.5"/>
+      <rect x="276" y="340" width="148" height="116" rx="16" fill="#F1F2EC" stroke="#151515" stroke-width="4"/>
+      <text x="350" y="408" text-anchor="middle" font-family="Impact, sans-serif" font-size="30" fill="#151515">BOUNCE 01</text>
+    
+  <g transform="translate(24, 22)">
+    <rect width="318" height="30" rx="15" fill="#F5D254" stroke="#151515" stroke-width="2.5"/>
+    <text x="16" y="20" font-family="monospace" font-weight="800" font-size="11.5" fill="#151515">PRODUCT FIXTURE · REPLACE WITH SKU PHOTO</text>
+  </g>
+  <g transform="translate(24, 62)">
+    <rect width="568" height="58" rx="12" fill="#F1F2EC" stroke="#151515" stroke-width="2.5"/>
+    <text x="16" y="27" font-family="Impact, 'Arial Narrow', sans-serif" font-size="22" fill="#151515">BOOGAS PRODUCT PLACEHOLDER</text>
+    <text x="16" y="47" font-family="monospace" font-weight="700" font-size="11.5" fill="#454940">Shopify product media overrides this automatically</text>
+  </g>
+</svg>

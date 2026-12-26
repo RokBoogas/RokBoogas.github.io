@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="The Shaman concept portrait">
+  <rect width="400" height="400" fill="#FBEFE1" />
+  <circle cx="200" cy="204" r="144" fill="#DCE8CF" opacity="0.55" />
+  <!-- Calm sage robe -->
+  <path d="M98 392 C104 290 144 256 200 256 C256 256 296 290 302 392 Z" fill="#A0C07C" stroke="#151515" stroke-width="7" />
+  <!-- Flowing wild hair & beard -->
+  <path d="M116 184 C102 104 148 56 200 56 C252 56 298 104 284 184 Z" fill="#454940" stroke="#151515" stroke-width="7" />
+  <ellipse cx="200" cy="176" rx="64" ry="66" fill="#EAC09E" stroke="#151515" stroke-width="7" />
+  <!-- Peaceful closed smiling eyes -->
+  <path d="M158 170 Q172 180 186 170" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" />
+  <path d="M214 170 Q228 180 242 170" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" />
+  <path d="M154 150 Q172 140 186 148" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" />
+  <path d="M214 148 Q228 140 246 150" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" />
+  <!-- Rounded beard -->
+  <path d="M138 196 C138 256 164 288 200 288 C236 288 262 256 262 196 Q230 212 200 208 Q170 212 138 196 Z" fill="#C9CFC3" stroke="#151515" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M180 218 Q200 230 220 218" fill="none" stroke="#151515" stroke-width="5.5" stroke-linecap="round" />
+  <!-- Warm ceramic mug & steam -->
+  <path d="M192 262 Q184 244 194 232 M210 260 Q218 242 208 230" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round" />
+  <rect x="170" y="274" width="60" height="58" rx="10" fill="#151515" stroke="#151515" stroke-width="5" />
+  <rect x="170" y="274" width="60" height="12" rx="5" fill="#A0C07C" stroke="#151515" stroke-width="4" />
+  <!-- Calm 4-digit hands cupping the mug (3 fingers + 1 thumb each) -->
+  <path d="M148 290 L172 288 L172 326 L148 320 Z" fill="#EAC09E" stroke="#151515" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M252 290 L228 288 L228 326 L252 320 Z" fill="#EAC09E" stroke="#151515" stroke-width="5.5" stroke-linejoin="round" />
+</svg>

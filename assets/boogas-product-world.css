@@ -1,0 +1,295 @@
+/* ==========================================================================
+   BOOGAS PRODUCT WORLD - Daily Joy-inspired Their World / Our World deck
+   ========================================================================== */
+
+boogas-product-world {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.boogas-pdp-world-band {
+  background-color: var(--boogas-surface-alt);
+  color: var(--boogas-ink);
+  overflow-x: clip;
+}
+
+.boogas-pdp-world-box {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background-color: var(--boogas-card);
+  border: var(--boogas-stroke-width) solid var(--boogas-border-ink);
+  border-radius: var(--boogas-radius-lg);
+  box-shadow: var(--boogas-shadow-sticker-lg);
+}
+
+.boogas-pw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-bottom: 1.35rem;
+}
+
+.boogas-pw-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .boogas-pw-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 1.85rem;
+  }
+}
+
+.boogas-pw-stage-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.boogas-pw-stage-col .boogas-world-stage {
+  height: 100%;
+  min-height: 320px;
+}
+
+.boogas-pw-stage-col .boogas-world-stage__img {
+  aspect-ratio: 4 / 3;
+  max-height: 500px;
+  min-height: 320px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.boogas-pw-deck-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* 3 Daily-Joy-style Lens Tiles */
+.boogas-pw-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.boogas-pw-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 76px;
+  padding: 0.65rem 0.45rem;
+  border-radius: var(--boogas-radius-md);
+  border: var(--boogas-stroke-width) solid var(--boogas-border-ink);
+  background-color: var(--boogas-surface);
+  color: var(--boogas-ink);
+  font-family: var(--boogas-font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--boogas-duration-fast) var(--boogas-ease-spring),
+    background-color var(--boogas-duration-fast) linear,
+    color var(--boogas-duration-fast) linear;
+}
+
+.boogas-pw-tile:hover {
+  transform: translateY(-2px);
+}
+
+.boogas-pw-tile[aria-pressed="true"] {
+  background-color: var(--boogas-green);
+  color: #151515;
+  border-color: #151515;
+  box-shadow: var(--boogas-shadow-sticker-sm);
+}
+
+.boogas-pw-tile__glyph {
+  display: grid;
+  place-items: center;
+}
+
+/* Tactile Output Card */
+.boogas-pw-output {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border-top: var(--boogas-stroke-width) dashed var(--boogas-border-ink);
+  border-radius: var(--boogas-radius-md);
+  background-color: var(--boogas-surface-warm);
+  color: var(--boogas-ink);
+}
+
+.boogas-pw-output__lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.boogas-pw-output__avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  border: 1.5px solid var(--boogas-border-ink);
+  background-color: var(--boogas-card);
+  object-fit: cover;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.boogas-pw-output__meta {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.boogas-pw-output__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  margin-bottom: 0.4rem;
+}
+
+.boogas-pw-lens-tag {
+  font-family: var(--boogas-font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--boogas-ink-muted);
+}
+
+.boogas-pw-output__headline {
+  margin: 0;
+  font-size: clamp(1.18rem, 2vw, 1.48rem);
+  line-height: 1.08;
+}
+
+.boogas-pw-output__note {
+  margin: 0.35rem 0 0;
+  font-size: var(--boogas-text-sm);
+  line-height: 1.48;
+  color: var(--boogas-ink-muted);
+}
+
+/* Interactive Side-by-Side Dual-World Translation Strip */
+.boogas-pw-dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.boogas-pw-dual__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  padding: 0.72rem 0.8rem;
+  border-radius: var(--boogas-radius-sm);
+  border: 1.5px solid var(--boogas-border-subtle);
+  background-color: var(--boogas-card);
+  color: var(--boogas-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--boogas-duration-fast) var(--boogas-ease-spring),
+    border-color var(--boogas-duration-fast) linear,
+    background-color var(--boogas-duration-fast) linear,
+    box-shadow var(--boogas-duration-fast) linear;
+}
+
+.boogas-pw-dual__card:hover {
+  transform: translateY(-1px);
+  border-color: var(--boogas-border-ink);
+}
+
+.boogas-pw-dual__card.is-active {
+  border-color: #151515;
+  background-color: var(--boogas-card-sage);
+  color: #151515;
+  box-shadow: 0 2px 0 #151515;
+}
+
+[data-boogas-mode="night"] .boogas-pw-dual__card.is-active {
+  border-color: var(--boogas-green);
+  background-color: #273022;
+  color: #f1f2ec;
+  box-shadow: 0 2px 0 var(--boogas-green);
+}
+
+.boogas-pw-dual__label {
+  font-family: var(--boogas-font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--boogas-ink-muted);
+}
+
+.boogas-pw-dual__card.is-active .boogas-pw-dual__label {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.boogas-pw-dual__copy {
+  font-size: 0.78rem;
+  line-height: 1.38;
+  font-weight: 600;
+}
+
+.boogas-pw-output__sig {
+  align-self: flex-end;
+  color: var(--boogas-green-deep);
+  font-size: 0.96rem;
+  line-height: 1;
+}
+
+[data-boogas-mode="night"] .boogas-pw-output__sig {
+  color: var(--boogas-green);
+}
+
+@media (max-width: 540px) {
+  .boogas-pdp-world-box {
+    padding: 1rem;
+  }
+  .boogas-pw-tiles {
+    gap: 0.4rem;
+  }
+  .boogas-pw-tile {
+    min-height: 68px;
+    font-size: 0.58rem;
+    padding: 0.5rem 0.3rem;
+  }
+  .boogas-pw-dual {
+    grid-template-columns: 1fr;
+  }
+  .boogas-pw-stage-col .boogas-world-stage,
+  .boogas-pw-stage-col .boogas-world-stage__img {
+    min-height: 250px;
+  }
+  .boogas-pw-stage-col .boogas-world-stage__overlay-bar {
+    bottom: 0.65rem;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+  .boogas-pw-stage-col .boogas-world-toggle-pill__btn {
+    min-height: 36px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,251 @@
+/* ==========================================================================
+   BOOGAS WEB STUDIO - Exact Campfire, Ledge & Nomad Day/Night Header Stage
+   Verbatim visual architecture from CugetX/BoogaLightDark/index.html
+   ========================================================================== */
+
+.boogas-header__inner {
+  min-height: 86px;
+}
+
+.boogas-header.is-scrolled .boogas-header__inner {
+  min-height: 66px;
+}
+
+.boogas-header__actions {
+  align-items: center;
+  align-self: stretch;
+  gap: 0.55rem;
+}
+
+.boogas-sun-host {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: flex-end;
+}
+
+/* Interactive Boogas Campfire & Sky Header Stage */
+.boogas-sun-stage {
+  position: relative;
+  width: 142px;
+  height: 108px;
+  margin-top: -22px;
+  margin-right: 0.35rem;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  flex-shrink: 0;
+  transition: width 240ms var(--boogas-ease-smooth),
+    height 240ms var(--boogas-ease-smooth),
+    margin-top 240ms var(--boogas-ease-smooth);
+}
+
+.boogas-sun-stage.dragging {
+  cursor: grabbing;
+}
+
+.boogas-sun-stage:focus-visible {
+  outline: 3px solid var(--boogas-green);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.boogas-header.is-scrolled .boogas-sun-stage {
+  width: 92px;
+  height: 70px;
+  margin-top: -4px;
+}
+
+/* Discoverability micro-pill below the mossy ledge on hover/focus */
+.boogas-sun-hint {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-3px);
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--boogas-radius-pill);
+  background-color: var(--boogas-coal);
+  color: var(--boogas-yellow);
+  border: 1px solid rgba(245, 210, 84, 0.55);
+  font-family: var(--boogas-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+  transition: opacity 160ms ease, transform 160ms var(--boogas-ease-spring);
+}
+
+.boogas-sun-stage:hover:not(.dragging) .boogas-sun-hint,
+.boogas-sun-stage:focus-visible .boogas-sun-hint {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Subtle one-time first-visit shimmer on the Sun before first interaction */
+@keyframes boogasSunNudge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.boogas-sun-stage.is-nudge .bs-sun-orb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: boogasSunNudge 1.2s ease-in-out 2.4s 2;
+}
+
+.boogas-stage-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Animated Fireplace Canvas layered directly on the mossy stone ledge (75/142, 53.5/108, 29/142, 48/108) */
+.boogas-fireplace-canvas {
+  position: absolute;
+  left: 52.817%;
+  top: 49.537%;
+  width: 20.423%;
+  height: 44.444%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Smooth page color transition suppression while scrubbing or orbiting */
+html[data-boogas-dusk="true"] body,
+html[data-boogas-dusk="true"] .boogas-band,
+html[data-boogas-dusk="true"] .boogas-card,
+html[data-boogas-dusk="true"] .boogas-header,
+html[data-boogas-dusk="true"] .boogas-announcement {
+  transition: none !important;
+}
+
+@media (max-width: 639px), (hover: none) {
+  .boogas-sun-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .boogas-header__inner {
+    min-height: 76px;
+    gap: 0.45rem;
+  }
+
+  .boogas-sun-stage {
+    width: 112px;
+    height: 85px;
+    margin-top: -9px;
+    margin-right: 0.1rem;
+  }
+
+  .boogas-header.is-scrolled .boogas-header__inner {
+    min-height: 62px;
+  }
+
+  .boogas-header.is-scrolled .boogas-sun-stage {
+    width: 94px;
+    height: 71px;
+    margin-top: -9px;
+  }
+}
+
+@media (max-width: 430px) {
+  .boogas-header.is-scrolled {
+    margin-inline: 0.4rem;
+  }
+
+  .boogas-header.is-scrolled .boogas-container {
+    padding-inline: 0.65rem;
+  }
+
+  .boogas-header.is-scrolled .boogas-logo-img--header-emoji {
+    width: 22px;
+    height: 22px;
+    margin-right: 0.25rem;
+  }
+
+  .boogas-header.is-scrolled .boogas-logo-img--wordmark {
+    height: 13px;
+  }
+
+  .boogas-header.is-scrolled .boogas-sun-stage {
+    width: 72px;
+    height: 55px;
+    margin-top: -3px;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .boogas-header.is-scrolled .boogas-sun-stage {
+    width: 70px;
+    height: 53px;
+    margin-top: -4px;
+  }
+}
+
+@media (max-width: 374px) {
+  .boogas-header__brand {
+    gap: 0.35rem !important;
+  }
+
+  .boogas-header__inner {
+    gap: 0.25rem;
+  }
+
+  .boogas-header__actions {
+    gap: 0.25rem;
+  }
+
+  .boogas-logo-img--wordmark {
+    height: 13px;
+  }
+
+  .boogas-header.is-scrolled {
+    margin-inline: 0.25rem;
+  }
+
+  .boogas-header.is-scrolled .boogas-container {
+    padding-inline: 0.4rem;
+  }
+
+  .boogas-header.is-scrolled .boogas-logo-img--header-emoji {
+    width: 19px;
+    height: 19px;
+    margin-right: 0.2rem;
+  }
+
+  .boogas-header.is-scrolled .boogas-logo-img--wordmark {
+    height: 11px;
+  }
+
+  .boogas-sun-stage {
+    width: 78px;
+    height: 59px;
+    margin-top: -3px;
+    margin-right: 0;
+  }
+
+  .boogas-header.is-scrolled .boogas-sun-stage {
+    width: 60px;
+    height: 46px;
+    margin-top: -2px;
+    margin-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boogas-sun-stage,
+  .boogas-sun-hint {
+    transition: none;
+  }
+
+  .boogas-sun-stage.is-nudge .bs-sun-orb {
+    animation: none;
+  }
+}

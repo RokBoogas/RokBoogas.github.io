@@ -1,0 +1,426 @@
+/* ==========================================================================
+   BOOGAS WORLD PICKER - Interactive Product Dock above Their World / Our World
+   ========================================================================== */
+
+boogas-world-picker {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.boogas-world-section-head {
+  margin-bottom: 1.25rem;
+}
+
+.boogas-world-picker {
+  margin-bottom: 1.35rem;
+}
+
+/* Stage wrapper for left/right scroll edge fades */
+.boogas-world-picker__stage {
+  position: relative;
+  --picker-fade-bg: var(--boogas-surface);
+}
+
+.boogas-band--alt .boogas-world-picker__stage {
+  --picker-fade-bg: var(--boogas-surface-alt);
+}
+
+.boogas-world-picker__stage::before,
+.boogas-world-picker__stage::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.boogas-world-picker__stage::before {
+  left: -2px;
+  background: linear-gradient(to right, var(--picker-fade-bg) 16%, transparent);
+}
+
+.boogas-world-picker__stage::after {
+  right: -2px;
+  background: linear-gradient(to left, var(--picker-fade-bg) 16%, transparent);
+}
+
+.boogas-world-picker__stage[data-can-scroll-left="true"]::before {
+  opacity: 1;
+}
+
+.boogas-world-picker__stage[data-can-scroll-right="true"]::after {
+  opacity: 1;
+}
+
+boogas-world-picker.is-expanded .boogas-world-picker__stage::before,
+boogas-world-picker.is-expanded .boogas-world-picker__stage::after {
+  opacity: 0;
+}
+
+.boogas-world-picker__rail {
+  display: flex;
+  gap: 0.55rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 5px 2px 6px;
+  margin: -5px -2px 0;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+
+.boogas-world-picker__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.boogas-world-pick {
+  flex: 0 0 auto;
+  min-width: 152px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.65rem 0.34rem 0.36rem;
+  border-radius: var(--boogas-radius-md);
+  border: var(--boogas-stroke-width) solid var(--boogas-border-ink);
+  background-color: var(--boogas-card);
+  color: var(--boogas-ink);
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: transform var(--boogas-duration-fast) var(--boogas-ease-spring),
+    background-color var(--boogas-duration-fast) linear,
+    border-color var(--boogas-duration-fast) linear,
+    box-shadow var(--boogas-duration-fast) linear,
+    color var(--boogas-duration-fast) linear;
+}
+
+@media (min-width: 960px) {
+  .boogas-world-picker__rail {
+    gap: 0.65rem;
+  }
+
+  .boogas-world-pick {
+    flex: 1 1 0;
+    min-width: 175px;
+    gap: 0.65rem;
+    padding: 0.4rem 0.75rem 0.4rem 0.45rem;
+    scroll-snap-align: start;
+  }
+}
+
+.boogas-world-pick:hover {
+  transform: translateY(-2px);
+}
+
+.boogas-world-pick:focus-visible {
+  outline: 2px solid var(--boogas-green);
+  outline-offset: 2px;
+}
+
+.boogas-world-pick[aria-pressed="true"] {
+  background-color: var(--boogas-green);
+  color: #151515;
+  border-color: #151515;
+  box-shadow: 0 3px 0 #151515;
+}
+
+[data-boogas-mode="night"] .boogas-world-pick {
+  background-color: #1c211b;
+  border-color: rgba(160, 192, 124, 0.42);
+  color: #f1f2ec;
+}
+
+[data-boogas-mode="night"] .boogas-world-pick[aria-pressed="true"] {
+  background-color: var(--boogas-green);
+  border-color: #151515;
+  color: #151515;
+  box-shadow: 0 3px 0 #050505;
+}
+
+.boogas-world-pick__thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid var(--boogas-border-ink);
+  background-color: var(--boogas-surface);
+  object-fit: cover;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (min-width: 960px) {
+  .boogas-world-pick__thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+}
+
+.boogas-world-pick[aria-pressed="true"] .boogas-world-pick__thumb {
+  border-color: #151515;
+}
+
+.boogas-world-pick__title {
+  min-width: 0;
+  flex: 1 1 auto;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.boogas-world-pick__title--full {
+  display: -webkit-box;
+}
+
+.boogas-world-pick__title--short {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .boogas-world-pick__title {
+    font-size: 0.82rem;
+  }
+}
+
+/* Compact 5-up visual thumbnail dock on mobile/tablet (<= 5 products) */
+@media (max-width: 959px) {
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-picker__stage::before,
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-picker__stage::after {
+    display: none;
+  }
+
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-picker__nav {
+    display: none !important;
+  }
+
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-picker__rail {
+    display: grid;
+    grid-template-columns: repeat(var(--picker-cols, 5), minmax(0, 1fr));
+    gap: 0.4rem;
+    overflow: visible;
+    padding: 3px 0 5px;
+    margin: 0;
+    touch-action: manipulation;
+  }
+
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-pick {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    width: 100%;
+    gap: 0.32rem;
+    padding: 0.32rem 0.2rem 0.4rem;
+    border-radius: 13px;
+    text-align: center;
+  }
+
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-pick__thumb {
+    width: 100%;
+    max-width: 52px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 9px;
+  }
+
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-pick__title--full {
+    display: none;
+  }
+
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-pick__title--short {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    font-size: 0.64rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 359px) {
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-picker__rail {
+    gap: 0.28rem;
+  }
+
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-pick {
+    padding: 0.26rem 0.14rem 0.34rem;
+    border-radius: 11px;
+  }
+
+  boogas-world-picker[data-picker-compact-grid="true"] .boogas-world-pick__title--short {
+    font-size: 0.58rem;
+  }
+}
+
+/* Expanded "See All" 2-column grid state on mobile/overflow */
+boogas-world-picker.is-expanded .boogas-world-picker__rail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  overflow: visible;
+  padding: 2px 0 4px;
+  margin: 0;
+}
+
+boogas-world-picker.is-expanded .boogas-world-pick {
+  min-width: 0;
+  width: 100%;
+}
+
+boogas-world-picker.is-expanded .boogas-world-pick:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Compact mobile scroll controls & See All toggle */
+.boogas-world-picker__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.boogas-world-picker__nav[hidden] {
+  display: none !important;
+}
+
+boogas-world-picker.is-expanded .boogas-world-picker__nav {
+  justify-content: flex-end;
+}
+
+boogas-world-picker.is-expanded .boogas-world-picker__nav-controls {
+  display: none;
+}
+
+.boogas-world-picker__nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.boogas-world-picker__arrow {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: var(--boogas-stroke-width) solid var(--boogas-border-ink);
+  background-color: var(--boogas-card);
+  color: var(--boogas-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--boogas-duration-fast) var(--boogas-ease-spring),
+    border-color var(--boogas-duration-fast) linear;
+}
+
+.boogas-world-picker__arrow:hover {
+  transform: translateY(-2px);
+}
+
+.boogas-world-picker__arrow:focus-visible {
+  outline: 2px solid var(--boogas-green);
+  outline-offset: 2px;
+}
+
+[data-boogas-mode="night"] .boogas-world-picker__arrow {
+  background-color: #1c211b;
+  border-color: rgba(160, 192, 124, 0.45);
+  color: #f1f2ec;
+}
+
+.boogas-world-picker__counter {
+  font-family: var(--boogas-font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--boogas-ink-muted);
+  min-width: 48px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.boogas-world-picker__all-btn {
+  min-height: 34px;
+  padding: 0.2rem 0.72rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: var(--boogas-stroke-width) solid var(--boogas-border-ink);
+  background-color: var(--boogas-card);
+  color: var(--boogas-ink);
+  font-family: var(--boogas-font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--boogas-duration-fast) var(--boogas-ease-spring),
+    background-color var(--boogas-duration-fast) linear,
+    border-color var(--boogas-duration-fast) linear,
+    color var(--boogas-duration-fast) linear;
+}
+
+.boogas-world-picker__all-btn:hover {
+  transform: translateY(-2px);
+}
+
+.boogas-world-picker__all-btn[aria-expanded="true"] {
+  background-color: var(--boogas-green);
+  color: #151515;
+  border-color: #151515;
+  box-shadow: 0 2px 0 #151515;
+}
+
+[data-boogas-mode="night"] .boogas-world-picker__all-btn {
+  background-color: #1c211b;
+  border-color: rgba(160, 192, 124, 0.45);
+  color: #f1f2ec;
+}
+
+[data-boogas-mode="night"] .boogas-world-picker__all-btn[aria-expanded="true"] {
+  background-color: var(--boogas-green);
+  border-color: #151515;
+  color: #151515;
+}
+
+/* Smooth swap feedback when changing selected product */
+.boogas-world-stage__img.is-swapping {
+  opacity: 0.35;
+}
+
+.boogas-world-stage__img {
+  transition: opacity 220ms ease;
+}
+
+[data-world-heading].is-popping {
+  animation: boogasJoyPop 240ms var(--boogas-ease-spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boogas-world-picker__stage::before,
+  .boogas-world-picker__stage::after,
+  .boogas-world-pick,
+  .boogas-world-picker__arrow,
+  .boogas-world-picker__all-btn {
+    transition: none;
+  }
+}

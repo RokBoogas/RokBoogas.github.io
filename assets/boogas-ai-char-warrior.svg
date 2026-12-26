@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="The Warrior concept portrait">
+  <rect width="400" height="400" fill="#FBEFE1" />
+  <circle cx="200" cy="210" r="142" fill="#E4E9DB" opacity="0.6" />
+  <!-- Wild warrior shoulders & sage hide -->
+  <path d="M96 392 C100 286 140 250 200 250 C260 250 300 286 304 392 Z" fill="#A0C07C" stroke="#151515" stroke-width="7" stroke-linejoin="round" />
+  <path d="M132 276 Q172 320 200 295 Q228 320 268 276" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" />
+  <!-- Yellow stone pendant -->
+  <polygon points="200,295 186,326 214,326" fill="#F5D254" stroke="#151515" stroke-width="5" stroke-linejoin="round" />
+  <!-- Thick hair & head -->
+  <path d="M114 176 C106 110 144 68 202 68 C264 68 296 112 288 176 L274 164 L268 188 L252 152 L200 144 L148 152 L134 188 L126 164 Z" fill="#252924" stroke="#151515" stroke-width="7" stroke-linejoin="round" />
+  <ellipse cx="200" cy="184" rx="70" ry="72" fill="#E9B28B" stroke="#151515" stroke-width="7" />
+  <!-- Bushy brows & grin -->
+  <path d="M150 156 Q170 146 186 160" fill="none" stroke="#151515" stroke-width="9" stroke-linecap="round" />
+  <path d="M214 160 Q230 146 250 156" fill="none" stroke="#151515" stroke-width="9" stroke-linecap="round" />
+  <circle cx="172" cy="176" r="8" fill="#151515" />
+  <circle cx="228" cy="176" r="8" fill="#151515" />
+  <circle cx="175" cy="173" r="2.5" fill="#FFFFFF" />
+  <circle cx="231" cy="173" r="2.5" fill="#FFFFFF" />
+  <ellipse cx="200" cy="194" rx="15" ry="10" fill="#DE9A6E" stroke="#151515" stroke-width="5" />
+  <path d="M168 214 Q200 236 234 212" fill="none" stroke="#151515" stroke-width="6.5" stroke-linecap="round" />
+  <!-- Raised fist (strictly 3 fingers + 1 thumb) -->
+  <path d="M292 280 C318 272 342 254 344 228" fill="none" stroke="#E9B28B" stroke-width="34" stroke-linecap="round" />
+  <path d="M292 280 C318 272 342 254 344 228" fill="none" stroke="#151515" stroke-width="40" stroke-linecap="round" opacity="0" />
+  <g transform="translate(310,192)">
+    <rect x="0" y="6" width="52" height="44" rx="16" fill="#E9B28B" stroke="#151515" stroke-width="6" />
+    <path d="M16 7 L16 24 M34 7 L34 24" stroke="#151515" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M-6 26 C-12 20 -8 10 2 12 L10 18" fill="#E9B28B" stroke="#151515" stroke-width="5.5" stroke-linecap="round" />
+  </g>
+</svg>

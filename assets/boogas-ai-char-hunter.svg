@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="The Hunter concept portrait">
+  <rect width="400" height="400" fill="#FBEFE1" />
+  <circle cx="200" cy="206" r="142" fill="#DCE8CF" opacity="0.6" />
+  <!-- Lean hunter cloak -->
+  <path d="M104 392 C110 288 148 256 200 256 C252 256 290 288 296 392 Z" fill="#394E26" stroke="#151515" stroke-width="7" stroke-linejoin="round" />
+  <path d="M138 264 L200 326 L262 264" fill="#A0C07C" stroke="#151515" stroke-width="6" stroke-linejoin="round" />
+  <!-- Sleek dark topknot / hair -->
+  <path d="M140 142 C136 92 170 64 202 64 C236 64 264 94 260 142 Z" fill="#1E211E" stroke="#151515" stroke-width="7" />
+  <ellipse cx="200" cy="184" rx="62" ry="70" fill="#E6AD84" stroke="#151515" stroke-width="7" />
+  <!-- Dry observant squint -->
+  <path d="M156 164 L184 166" stroke="#151515" stroke-width="7" stroke-linecap="round" />
+  <path d="M216 162 Q232 152 246 160" fill="none" stroke="#151515" stroke-width="6.5" stroke-linecap="round" />
+  <ellipse cx="171" cy="177" rx="10" ry="6" fill="#FFFFFF" stroke="#151515" stroke-width="4.5" />
+  <circle cx="173" cy="177" r="3.5" fill="#151515" />
+  <circle cx="229" cy="175" r="7.5" fill="#151515" />
+  <circle cx="231" cy="172" r="2.2" fill="#FFFFFF" />
+  <path d="M196 174 L190 202 L206 204" fill="none" stroke="#151515" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M180 222 Q204 226 224 218" fill="none" stroke="#151515" stroke-width="5.5" stroke-linecap="round" />
+  <!-- Brass compass held in 4-digit hand (3 fingers + 1 thumb) -->
+  <g transform="translate(262,226)">
+    <circle cx="32" cy="30" r="26" fill="#F5D254" stroke="#151515" stroke-width="6" />
+    <circle cx="32" cy="30" r="16" fill="#FFFFFF" stroke="#151515" stroke-width="3.5" />
+    <polygon points="32,18 37,30 32,42 27,30" fill="#C63928" stroke="#151515" stroke-width="2" />
+    <path d="M6 34 C-6 40 -4 54 10 56 L22 54 C30 54 32 42 20 40" fill="#E6AD84" stroke="#151515" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M44 46 C58 46 60 62 46 64 L22 64" fill="#E6AD84" stroke="#151515" stroke-width="5.5" stroke-linecap="round" />
+  </g>
+</svg>
